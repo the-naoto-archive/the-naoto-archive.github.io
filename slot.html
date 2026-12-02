@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAOTO SLOT</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#482453,#080808);
+  color:#e5c47d;
+  text-align:center;
+  font-family:Georgia,serif;
+  min-height:100svh;
+}
+h1 {letter-spacing:4px;font-weight:normal}
+.machine {
+  max-width:420px;
+  margin:40px auto;
+  padding:25px 15px;
+  border:5px double #d6ba78;
+  border-radius:50px 50px 20px 20px;
+  background:linear-gradient(#392044,#110d16);
+  box-shadow:0 0 30px #9e55cc;
+}
+.reels {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:20px 0;
+}
+.reel {
+  width:30%;
+  height:100px;
+  background:#fff4df;
+  border:3px solid #c5a05b;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  color:#a71936;
+}
+button {
+  padding:16px 45px;
+  background:linear-gradient(#e9ce87,#a87c30);
+  color:#180e21;
+  border:0;
+  border-radius:30px;
+  font-size:20px;
+  font-weight:bold;
+}
+button:disabled {opacity:.5}
+#message {min-height:55px;line-height:1.8}
+.win {
+  box-shadow:0 0 40px #ffd700;
+}
+a {color:#d6ba78}
+small {display:block;margin:25px}
+</style>
+</head>
+<body>
+<p>🌸</p>
+<h1>NAOTO SLOT</h1>
+<p>THE NAOTO ARCHIVE</p>
+
+<div class="machine" id="machine">
+<h2>✦ SAKURA SLOT ✦</h2>
+<div class="reels">
+<div class="reel">7</div>
+<div class="reel">7</div>
+<div class="reel">7</div>
+</div>
+<button id="spin" onclick="play()">SPIN</button>
+<p id="message">運試ししてみよう！</p>
+</div>
+
+<small>無料ミニゲーム・換金や景品はありません</small>
+<a href="room.html">← 趣味部屋へ戻る</a>
+
+<script>
+const symbols=['🌸','🎤','🐦‍🔥','7','💎'];
+const reels=document.querySelectorAll('.reel');
+const spin=document.getElementById('spin');
+const message=document.getElementById('message');
+const machine=document.getElementById('machine');
+
+function play(){
+  spin.disabled=true;
+  message.textContent='回転中…';
+  machine.classList.remove('win');
+  reels.forEach((reel,i)=>{
+    const timer=setInterval(()=>{
+      reel.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    },90);
+    setTimeout(()=>{
+      clearInterval(timer);
+      if(i===2){
+        spin.disabled=false;
+        if(reels[0].textContent===reels[1].textContent &&
+           reels[1].textContent===reels[2].textContent){
+          message.textContent='🌸 大当たり！ HAPPY JACKPOT！🌸';
+          machine.classList.add('win');
+        }else{
+          message.textContent='今日も素敵な一日になりますように🌸';
+        }
+      }
+    },900+i*500);
+  });
+}
+</script>
+</body>
+</html>
