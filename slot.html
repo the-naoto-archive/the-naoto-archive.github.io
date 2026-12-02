@@ -17,7 +17,7 @@ body {
 h1 {letter-spacing:4px;font-weight:normal}
 .machine {
   max-width:420px;
-  margin:40px auto;
+  margin:35px auto;
   padding:25px 15px;
   border:5px double #d6ba78;
   border-radius:50px 50px 20px 20px;
@@ -52,11 +52,45 @@ button {
 }
 button:disabled {opacity:.5}
 #message {min-height:55px;line-height:1.8}
-.win {
-  box-shadow:0 0 40px #ffd700;
-}
 a {color:#d6ba78}
 small {display:block;margin:25px}
+#bonus {
+  position:fixed;
+  inset:0;
+  background:radial-gradient(#72378f,#09040f);
+  z-index:100;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow:hidden;
+}
+#bonus img {
+  width:95%;
+  max-width:650px;
+  border-radius:15px;
+  animation:jump .7s ease-out;
+}
+#bonus h2 {
+  font-size:36px;
+  color:#ffe293;
+  text-shadow:0 0 20px gold;
+}
+@keyframes jump {
+  0% {transform:scale(.1)}
+  65% {transform:scale(1.08)}
+  100% {transform:scale(1)}
+}
+.petal {
+  position:absolute;
+  top:-50px;
+  pointer-events:none;
+  animation:fall 4s linear forwards;
+}
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg)}
+}
 </style>
 </head>
 <body>
@@ -64,7 +98,7 @@ small {display:block;margin:25px}
 <h1>NAOTO SLOT</h1>
 <p>THE NAOTO ARCHIVE</p>
 
-<div class="machine" id="machine">
+<div class="machine">
 <h2>✦ SAKURA SLOT ✦</h2>
 <div class="reels">
 <div class="reel">7</div>
@@ -78,35 +112,80 @@ small {display:block;margin:25px}
 <small>無料ミニゲーム・換金や景品はありません</small>
 <a href="room.html">← 趣味部屋へ戻る</a>
 
+<div id="bonus">
+<h2 id="bonusTitle">JACKPOT!</h2>
+<img id="bonusImage" alt="大当たりイラスト">
+<p>🌸 大当たり！ 🌸</p>
+<button onclick="closeBonus()">閉じる</button>
+</div>
+
 <script>
 const symbols=['🌸','🎤','🐦‍🔥','7','💎'];
 const reels=document.querySelectorAll('.reel');
 const spin=document.getElementById('spin');
 const message=document.getElementById('message');
-const machine=document.getElementById('machine');
+const bonus=document.getElementById('bonus');
 
 function play(){
   spin.disabled=true;
   message.textContent='回転中…';
-  machine.classList.remove('win');
+
   reels.forEach((reel,i)=>{
     const timer=setInterval(()=>{
       reel.textContent=symbols[Math.floor(Math.random()*symbols.length)];
     },90);
+
     setTimeout(()=>{
       clearInterval(timer);
+
       if(i===2){
         spin.disabled=false;
+
         if(reels[0].textContent===reels[1].textContent &&
            reels[1].textContent===reels[2].textContent){
-          message.textContent='🌸 大当たり！ HAPPY JACKPOT！🌸';
-          machine.classList.add('win');
+          message.textContent='大当たり！';
+          showBonus();
         }else{
           message.textContent='今日も素敵な一日になりますように🌸';
         }
       }
     },900+i*500);
   });
+}
+
+function showBonus(){
+  const chance=Math.random();
+  const image=document.getElementById('bonusImage');
+  const title=document.getElementById('bonusTitle');
+
+  if(chance<0.02){
+    image.src='IMG_5021.jpeg';
+    title.textContent='SUPER JACKPOT!!';
+  }else if(chance<0.15){
+    image.src='IMG_5020.jpeg';
+    title.textContent='RARE JACKPOT!';
+  }else{
+    image.src='IMG_5019.jpeg';
+    title.textContent='JACKPOT!';
+  }
+
+  bonus.style.display='flex';
+
+  for(let i=0;i<35;i++){
+    const petal=document.createElement('span');
+    petal.className='petal';
+    petal.textContent=i%2===0?'🌸':'✨';
+    petal.style.left=Math.random()*100+'%';
+    petal.style.animationDelay=Math.random()*2+'s';
+    petal.style.fontSize=(15+Math.random()*20)+'px';
+    bonus.appendChild(petal);
+    setTimeout(()=>petal.remove(),6500);
+  }
+}
+
+function closeBonus(){
+  bonus.style.display='none';
+  bonus.querySelectorAll('.petal').forEach(p=>p.remove());
 }
 </script>
 </body>
