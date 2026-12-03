@@ -74,7 +74,7 @@ dialog img{
 <body>
 
 <h1>NAOTO BEDROOM</h1>
-<div class="room" onclick="if(event.target===this){this.style.backgroundImage='url(wink.png)';setTimeout(()=>this.style.backgroundImage='',800)}">
+<div class="room" onclick="if(event.target===this && event.offsetX/this.clientWidth>0.61 && event.offsetX/this.clientWidth<0.81 && event.offsetY/this.clientHeight>0.42 && event.offsetY/this.clientHeight<0.60){this.style.backgroundImage='url(wink.png)';setTimeout(()=>this.style.backgroundImage='',800)}">
   <img id="poster" class="poster" onclick="showPoster()">
   <div class="calendar" onclick="showCalendar()">
     <img id="calendarPhoto">
