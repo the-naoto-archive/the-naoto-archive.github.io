@@ -75,6 +75,7 @@ dialog img{
 
 <h1>NAOTO BEDROOM</h1>
 <div class="room">
+<button aria-label="照明" style="position:absolute;left:5%;top:30%;width:17%;height:24%;background:transparent;border:0;padding:0;margin:0;z-index:4;" onclick="const r=this.parentElement;r.style.filter=r.style.filter?'':'brightness(0.4)'"></button>
 <button aria-label="ウインク" style="position:absolute;left:62%;top:42%;width:18%;height:17%;background:transparent;border:0;padding:0;margin:0;z-index:2;" onclick="const r=this.parentElement;r.style.backgroundImage='url(wink.png)';setTimeout(()=>r.style.backgroundImage='',800)"></button>
   <img id="poster" class="poster" onclick="showPoster()">
   <div class="calendar" onclick="showCalendar()">
