@@ -74,7 +74,8 @@ dialog img{
 <body>
 
 <h1>NAOTO BEDROOM</h1>
-<div class="room" onclick="if(event.target===this && event.offsetX/this.clientWidth>0.61 && event.offsetX/this.clientWidth<0.81 && event.offsetY/this.clientHeight>0.42 && event.offsetY/this.clientHeight<0.60){this.style.backgroundImage='url(wink.png)';setTimeout(()=>this.style.backgroundImage='',800)}">
+<div class="room">
+<button aria-label="ウインク" style="position:absolute;left:62%;top:42%;width:18%;height:17%;background:transparent;border:0;padding:0;margin:0;z-index:2;" onclick="const r=this.parentElement;r.style.backgroundImage='url(wink.png)';setTimeout(()=>r.style.backgroundImage='',800)"></button>
   <img id="poster" class="poster" onclick="showPoster()">
   <div class="calendar" onclick="showCalendar()">
     <img id="calendarPhoto">
