@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAOTO BEDROOM</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#100b17;
+  color:#e5c47d;
+  text-align:center;
+  font-family:Georgia,serif;
+}
+h1{
+  font-size:24px;
+  letter-spacing:4px;
+}
+.room{
+  position:relative;
+  max-width:650px;
+  margin:auto;
+  aspect-ratio:3/4;
+  background:url('bedroom.png') center/100% 100%;
+}
+.poster{
+  position:absolute;
+  left:30.5%;
+  top:4.5%;
+  width:18%;
+  height:22.5%;
+  object-fit:cover;
+  cursor:pointer;
+}
+.calendar{
+  position:absolute;
+  left:52%;
+  top:9%;
+  width:10%;
+  background:#17101e;
+  border:1px solid #c9a45b;
+  padding:3px;
+  cursor:pointer;
+}
+.calendar img{width:100%;}
+button{
+  background:#271b32;
+  color:#e5c47d;
+  border:1px solid #c9a45b;
+  padding:12px 24px;
+  margin:12px;
+  border-radius:6px;
+}
+dialog{
+  width:90%;
+  max-width:420px;
+  background:#17101e;
+  color:#e5c47d;
+  border:1px solid #c9a45b;
+}
+dialog img{
+  width:100%;
+  max-height:65vh;
+  object-fit:contain;
+}
+.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+</style>
+</head>
+<body>
+
+<h1>NAOTO BEDROOM</h1>
+<div class="room">
+  <img id="poster" class="poster" onclick="showPoster()">
+  <div class="calendar" onclick="showCalendar()">
+    <img id="calendarPhoto">
+    <span id="month"></span>
+  </div>
+</div>
+
+<button onclick="location.href='museum.html'">
+  MUSEUM
+</button>
+
+<dialog id="popup">
+  <div id="content"></div>
+  <button onclick="popup.close()">CLOSE</button>
+</dialog>
+
+<script>
+const photos=[
+'IMG_5041.jpeg',
+'IMG_5044.jpeg',
+'IMG_5038.jpeg',
+'IMG_5040.jpeg',
+'IMG_5099.jpeg',
+'IMG_5073.jpeg',
+'IMG_5059.jpeg',
+'IMG_5067.jpeg',
+'IMG_5039.jpeg',
+'IMG_5063.jpeg',
+'IMG_5048.jpeg',
+'IMG_5061.jpeg'
+];
+
+const posters=[
+...Array.from({length:10},(_,i)=>`IMG_${5028+i}.jpeg`),
+'IMG_5042.jpeg','IMG_5043.jpeg',
+'IMG_5045.jpeg','IMG_5046.jpeg',
+'IMG_5047.jpeg','IMG_5049.jpeg',
+'IMG_5050.jpeg','IMG_5051.jpeg',
+'IMG_5052.jpeg','IMG_5054.jpeg',
+'IMG_5055.jpeg','IMG_5056.jpeg',
+'IMG_5057.jpeg','IMG_5058.jpeg',
+'IMG_5060.jpeg','IMG_5061.jpeg',
+'IMG_5064.jpeg','IMG_5066.jpeg',
+'IMG_5068.jpeg','IMG_5069.png',
+'IMG_5070.jpeg','IMG_5071.jpeg',
+'IMG_5074.jpeg','IMG_5075.jpeg',
+'IMG_5076.jpeg','IMG_5077.jpeg',
+'IMG_5078.jpeg','IMG_5079.jpeg',
+...Array.from({length:19},(_,i)=>`IMG_${5080+i}.png`)
+];
+
+const now=new Date();
+const m=now.getMonth();
+const y=now.getFullYear();
+
+poster.src=posters[Math.floor(Math.random()*posters.length)];
+calendarPhoto.src=photos[m];
+month.textContent=(m+1)+'月';
+
+function showPoster(){
+  content.innerHTML=`<img src="${poster.src}">`;
+  popup.showModal();
+}
+
+function showCalendar(){
+  let calendar=`<img src="${photos[m]}">
+  <h2>${y}年 ${m+1}月</h2>
+  <div class="days">
+  <span>日</span><span>月</span>
+  <span>火</span><span>水</span>
+  <span>木</span><span>金</span>
+  <span>土</span>`;
+  for(let i=0;i<new Date(y,m,1).getDay();i++){
+    calendar+='<span></span>';
+  }
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+    calendar+=`<span>${d}${m===4&&d===11?'🌸':''}</span>`;
+  }
+  content.innerHTML=calendar+'</div>';
+  popup.showModal();
+}
+</script>
+</body>
+</html>
