@@ -65,5 +65,16 @@ small {
 <button onclick="location.href='museum.html'">ENTER</button>
 <small>UNOFFICIAL FAN MUSEUM</small>
 </main>
+<script>
+const welcomeVoice = new Audio('おかえり.MOV');
+
+document.querySelector('main button').onclick = function() {
+  this.disabled = true;
+  const enter = () => location.href = 'museum.html';
+  welcomeVoice.onended = enter;
+  welcomeVoice.play().catch(enter);
+  setTimeout(enter, 8000);
+};
+</script>
 </body>
 </html>
