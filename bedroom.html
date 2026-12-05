@@ -156,6 +156,14 @@ function showCalendar(){
   content.innerHTML=calendar+'</div>';
   popup.showModal();
 }
-</script>
+let bedroomVoice = new Audio();
+
+document.querySelector('[aria-label="照明"]').addEventListener('click', () => {
+  bedroomVoice.pause();
+  bedroomVoice.src = document.querySelector('.room').style.filter
+    ? 'おやすみ.MOV'
+    : 'おはよ.MOV';
+  bedroomVoice.play();
+});</script>
 </body>
 </html>
