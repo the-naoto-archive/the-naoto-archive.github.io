@@ -37,22 +37,22 @@ h1 {
   top:26%;
   width:8.2%;
   height:7%;
-  transform:scaleX(-1);
   cursor:pointer;
+  touch-action:manipulation;
 }
 #zoom {
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.85);
+  background:rgba(0,0,0,.9);
   z-index:100;
   align-items:center;
   justify-content:center;
 }
 #zoom img {
-  max-width:90%;
-  max-height:85vh;
-  transform:scaleX(-1);
+  width:95vw;
+  height:85vh;
+  object-fit:contain;
 }
 footer {
   padding:30px;
