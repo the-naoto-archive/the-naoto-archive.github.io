@@ -38,7 +38,15 @@ h1 {
   width:8.2%;
   height:7%;
   cursor:pointer;
-  touch-action:manipulation;
+}
+.fan {
+  position:absolute;
+  left:2.8%;
+  width:7%;
+  height:3.6%;
+  border:0;
+  background:transparent;
+  cursor:pointer;
 }
 #zoom {
   display:none;
@@ -48,11 +56,31 @@ h1 {
   z-index:100;
   align-items:center;
   justify-content:center;
+  overflow:hidden;
 }
-#zoom img {
+#zoomCalendar {
   width:95vw;
   height:85vh;
   object-fit:contain;
+  transform:scale(4);
+}
+#zoomFan {
+  width:90vw;
+  max-width:450px;
+  aspect-ratio:1/1;
+  background-image:url('uchiwa.png');
+  background-size:300% auto;
+  background-repeat:no-repeat;
+}
+#close {
+  position:absolute;
+  right:20px;
+  top:20px;
+  z-index:101;
+  color:white;
+  font-size:32px;
+  background:transparent;
+  border:0;
 }
 footer {
   padding:30px;
@@ -64,16 +92,40 @@ a {
 </head>
 <body>
 <h1>RIAKO ROOM</h1>
+
 <div class="room">
 <img class="background" src="riako-new.png">
 <img class="big-plush" src="naoto-big.png.png">
-<img class="calendar" src="calendar.png.jpg" onclick="document.getElementById('zoom').style.display='flex'">
+<img class="calendar" src="calendar.png.jpg" onclick="showCalendar()">
+
+<button class="fan" style="top:64%;" onclick="showFan('0%')" aria-label="神"></button>
+<button class="fan" style="top:68%;" onclick="showFan('50%')" aria-label="直杜"></button>
+<button class="fan" style="top:71.5%;" onclick="showFan('100%')" aria-label="NAOTO"></button>
 </div>
+
 <div id="zoom" onclick="this.style.display='none'">
-<img src="calendar.png.jpg">
+<button id="close">×</button>
+<img id="zoomCalendar" src="calendar.png.jpg">
+<div id="zoomFan"></div>
 </div>
+
 <footer>
 <a href="museum.html">MUSEUM</a>
 </footer>
+
+<script>
+function showCalendar() {
+  document.getElementById('zoomCalendar').style.display='block';
+  document.getElementById('zoomFan').style.display='none';
+  document.getElementById('zoom').style.display='flex';
+}
+function showFan(position) {
+  document.getElementById('zoomCalendar').style.display='none';
+  const fan=document.getElementById('zoomFan');
+  fan.style.display='block';
+  fan.style.backgroundPosition=position+' center';
+  document.getElementById('zoom').style.display='flex';
+}
+</script>
 </body>
 </html>
