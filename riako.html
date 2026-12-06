@@ -39,14 +39,31 @@ h1 {
   height:7%;
   cursor:pointer;
 }
-.fan {
+.photo-fan {
   position:absolute;
-  left:2.8%;
-  width:7%;
-  height:3.6%;
-  border:0;
-  background:transparent;
+  width:8.4%;
+  aspect-ratio:1;
+  box-sizing:border-box;
+  border-radius:50%;
+  padding:0;
   cursor:pointer;
+  background-repeat:no-repeat;
+}
+.lion {
+  left:1.4%;
+  top:53%;
+  border:2px solid #b8943c;
+  background-image:url('fan-lion.jpg');
+  background-size:cover;
+  background-position:center 25%;
+}
+.purple {
+  left:2%;
+  top:57.2%;
+  border:2px solid #725080;
+  background-image:url('fan-purple.jpg');
+  background-size:120% auto;
+  background-position:center 43%;
 }
 #zoom {
   display:none;
@@ -58,19 +75,18 @@ h1 {
   justify-content:center;
   overflow:hidden;
 }
-#zoomCalendar {
+#zoomImage {
   width:95vw;
   height:85vh;
   object-fit:contain;
   transform:none;
 }
-#zoomFan {
-  width:90vw;
-  max-width:450px;
-  aspect-ratio:1/1;
-  background-image:url('uchiwa.png');
-  background-size:300% auto;
-  background-repeat:no-repeat;
+#zoomPurple {
+  display:none;
+  width:95vw;
+  max-width:650px;
+  aspect-ratio:870/775;
+  background:url('fan-purple.jpg') center/100% auto no-repeat;
 }
 #close {
   position:absolute;
@@ -94,19 +110,20 @@ a {
 <h1>RIAKO ROOM</h1>
 
 <div class="room">
-<img class="background" src="riako-new.png">
+<img class="background" src="riako-v2.png">
 <img class="big-plush" src="naoto-big.png.png">
-<img class="calendar" src="calendar.png.jpg" onclick="showCalendar()">
 
-<button class="fan" style="top:64%;" onclick="showFan('0%')" aria-label="神"></button>
-<button class="fan" style="top:68%;" onclick="showFan('50%')" aria-label="直杜"></button>
-<button class="fan" style="top:71.5%;" onclick="showFan('100%')" aria-label="NAOTO"></button>
+<img class="calendar" src="calendar.png.jpg" onclick="showPhoto('calendar.png.jpg')">
+
+<button class="photo-fan lion" onclick="showPhoto('fan-lion.jpg')" aria-label="ライオンうちわ"></button>
+
+<button class="photo-fan purple" onclick="showPurple()" aria-label="紫のうちわ"></button>
 </div>
 
 <div id="zoom" onclick="this.style.display='none'">
 <button id="close">×</button>
-<img id="zoomCalendar" src="calendar.png.jpg">
-<div id="zoomFan"></div>
+<img id="zoomImage" src="calendar.png.jpg">
+<div id="zoomPurple"></div>
 </div>
 
 <footer>
@@ -114,16 +131,16 @@ a {
 </footer>
 
 <script>
-function showCalendar() {
-  document.getElementById('zoomCalendar').style.display='block';
-  document.getElementById('zoomFan').style.display='none';
+function showPhoto(file) {
+  const img=document.getElementById('zoomImage');
+  img.src=file;
+  img.style.display='block';
+  document.getElementById('zoomPurple').style.display='none';
   document.getElementById('zoom').style.display='flex';
 }
-function showFan(position) {
-  document.getElementById('zoomCalendar').style.display='none';
-  const fan=document.getElementById('zoomFan');
-  fan.style.display='block';
-  fan.style.backgroundPosition=position+' center';
+function showPurple() {
+  document.getElementById('zoomImage').style.display='none';
+  document.getElementById('zoomPurple').style.display='block';
   document.getElementById('zoom').style.display='flex';
 }
 </script>
