@@ -25,17 +25,34 @@ h1 {
   width:100%;
   display:block;
 }
-.plush {
-  position:absolute;
-  width:5%;
-  left:30%;
-  top:47%;
-}
 .big-plush {
   position:absolute;
-  width:35%;
-  left:30%;
-  top:47%;
+  width:28%;
+  left:29%;
+  top:44%;
+}
+.calendar {
+  position:absolute;
+  left:41%;
+  top:26%;
+  width:8.2%;
+  height:7%;
+  transform:scaleX(-1);
+  cursor:pointer;
+}
+#zoom {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+}
+#zoom img {
+  max-width:90%;
+  max-height:85vh;
+  transform:scaleX(-1);
 }
 footer {
   padding:30px;
@@ -48,10 +65,12 @@ a {
 <body>
 <h1>RIAKO ROOM</h1>
 <div class="room">
-<img class="background" src="riako-goods.png.jpg">
-<img class="plush" src="naoto-live-plush.png.png">
-<img src="calendar.png.jpg" style="position:absolute;left:41%;top:26%;width:8.2%;height:7%;transform:scaleX(-1);">
+<img class="background" src="riako-new.png">
 <img class="big-plush" src="naoto-big.png.png">
+<img class="calendar" src="calendar.png.jpg" onclick="document.getElementById('zoom').style.display='flex'">
+</div>
+<div id="zoom" onclick="this.style.display='none'">
+<img src="calendar.png.jpg">
 </div>
 <footer>
 <a href="museum.html">MUSEUM</a>
