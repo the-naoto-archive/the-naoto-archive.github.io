@@ -52,7 +52,7 @@ a { color: #d6ba78; }
 <p>ようこそ、直杜の世界へ。</p>
 </header>
 <main class="hall">
-<button onclick="this.disabled=true;const v=new Audio('stage-voice.m4a.MOV');v.onended=()=>this.disabled=false;v.play().catch(()=>this.disabled=false);" style="padding:0;border:0;background:none;">
+<button onclick="this.disabled=true;const v=new Audio('stage-voice.m4a.MOV');const go=()=>location.href='stage-hall.html';v.onended=go;v.play().catch(go);setTimeout(go,8000);" style="padding:0;border:0;background:none;">
 <img src="stage-door.png.png" alt="ステージ" style="width:100%;display:block;">
 </button>
 </button><button onclick="this.disabled=true;const v=new Audio('tadaima.MOV');v.onended=()=>location.href='room.html';v.play().catch(()=>location.href='room.html');setTimeout(()=>location.href='room.html',8000);" style="padding:0;border:0;background:none;cursor:pointer;">
