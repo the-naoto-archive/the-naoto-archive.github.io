@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOODS COLLECTION</title>
+<style>
+body {
+  margin: 0;
+  background: #100b17;
+  color: #d6ba78;
+  text-align: center;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+.collection {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid #b99b5e;
+  background: linear-gradient(#39283e,#100b17);
+}
+.item img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  cursor: pointer;
+}
+.item p {
+  font-size: 13px;
+}
+a {
+  color: #d6ba78;
+}
+#zoom {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000e;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+#zoom img {
+  max-width: 96%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+</style>
+</head>
+<body>
+<h1>GOODS COLLECTION</h1>
+<p>公式グッズ展示室</p>
+
+<div class="collection">
+
+<h2>DUON LIVE</h2>
+<p>直杜 VIP席限定特典</p>
+<div class="shelf">
+<div class="item">
+<img src="IMG_5654.jpeg" onclick="showZoom(this.src)">
+<p>アクリルスタンド・定規</p>
+</div>
+<div class="item">
+<img src="IMG_5656.jpeg" onclick="showZoom(this.src)">
+<p>SAKURA FAMタオル</p>
+</div>
+</div>
+
+<p>販売グッズ・来場記念品</p>
+<div class="shelf">
+<div class="item">
+<img src="IMG_5657.jpeg" onclick="showZoom(this.src)">
+<p>DUONタオル</p>
+</div>
+<div class="item">
+<img src="IMG_5655.jpeg" onclick="showZoom(this.src)">
+<p>キーホルダー</p>
+</div>
+<div class="item">
+<img src="IMG_5651.jpeg" onclick="showZoom(this.src)">
+<p>サイン入りポスター</p>
+</div>
+<div class="item">
+<img src="IMG_5652.jpeg" onclick="showZoom(this.src)">
+<p>来場記念・座席パス</p>
+</div>
+</div>
+
+<h2>FIRST ONE-MAN LIVE</h2>
+<p>2026.11.7</p>
+
+<div class="shelf">
+<div class="item">
+<img src="IMG_5658.jpeg" onclick="showZoom(this.src)">
+<p>直杜本人デザインタオル</p>
+<p>VIP・S席 サイン入り特典<br>その他の席は販売</p>
+</div>
+<div class="item">
+<img src="IMG_5659.jpeg" onclick="showZoom(this.src)">
+<p>記念ホログラムシール</p>
+<p>来場者全員プレゼント</p>
+</div>
+</div>
+
+<p>VIP・S席 チェキ撮影特典あり</p>
+</div>
+
+<div id="zoom" onclick="this.style.display='none'">
+<img id="zoomImage">
+</div>
+
+<script>
+function showZoom(src){
+  document.getElementById('zoomImage').src=src;
+  document.getElementById('zoom').style.display='flex';
+}
+</script>
+
+<p><a href="stage-hall.html">← 展示通路へ戻る</a></p>
+</body>
+</html>
