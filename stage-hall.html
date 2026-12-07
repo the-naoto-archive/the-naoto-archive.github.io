@@ -20,32 +20,39 @@ body {
   width: 100%;
   display: block;
 }
-.entrance {
+.area {
   position: absolute;
+}
+.costumes {
+  left: 0;
+  top: 25%;
+  width: 30%;
+  height: 48%;
+}
+.goods {
+  right: 0;
+  top: 32%;
+  width: 28%;
+  height: 45%;
+}
+.entrance {
   top: 31%;
   left: 35%;
   width: 30%;
   height: 30%;
 }
-a { color: #d6ba78; }
+a {
+  color: #d6ba78;
+}
 </style>
 </head>
 <body>
 <div class="hall">
-<img src="stage-hall.png.png" alt="展示通路">
-<img src="costume-01.png" alt="初ワンマン衣装" onclick="zoomCostume(this.src)" style="position:absolute;left:1%;top:35%;width:15%;cursor:pointer;">
-<img src="costume-duon.png" alt="DUON衣装" onclick="zoomCostume(this.src)" style="position:absolute;left:17%;top:41%;width:12%;cursor:pointer;">
-<a class="entrance" href="stage-room.html" aria-label="ステージへ"></a>
+<img src="stage-hall-v2.png" alt="展示通路">
+<a class="area costumes" href="costumes.html" aria-label="衣装展示"></a>
+<a class="area goods" href="goods.html" aria-label="公式グッズ展示"></a>
+<a class="area entrance" href="stage-room.html" aria-label="ステージへ"></a>
 </div>
-<div id="costumeZoom" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:#000e;z-index:999;align-items:center;justify-content:center;">
-<img id="zoomImage" style="max-width:90%;max-height:90vh;">
-</div>
-<script>
-function zoomCostume(src){
-document.getElementById('zoomImage').src=src;
-document.getElementById('costumeZoom').style.display='flex';
-}
-</script>
 <p><a href="museum.html">← ミュージアムへ戻る</a></p>
 </body>
 </html>
