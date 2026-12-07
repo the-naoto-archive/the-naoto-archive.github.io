@@ -52,12 +52,9 @@ a { color: #d6ba78; }
 <p>ようこそ、直杜の世界へ。</p>
 </header>
 <main class="hall">
-<button class="door" onclick="alert('準備中です')">
-<span class="icon">🎤</span>
-<span class="name">ステージ</span>
-<span class="english">MUSIC & LIVE</span>
-</button>
-<button onclick="this.disabled=true;const v=new Audio('tadaima.MOV');v.onended=()=>location.href='room.html';v.play().catch(()=>location.href='room.html');setTimeout(()=>location.href='room.html',8000);" style="padding:0;border:0;background:none;cursor:pointer;">
+<button onclick="this.disabled=true;const v=new Audio('盛り上がって行こうぜ.MOV');v.onended=()=>this.disabled=false;v.play().catch(()=>this.disabled=false);" style="padding:0;border:0;background:none;">
+<img src="stage-door.png.png" alt="ステージ" style="width:100%;display:block;">
+</button><button onclick="this.disabled=true;const v=new Audio('tadaima.MOV');v.onended=()=>location.href='room.html';v.play().catch(()=>location.href='room.html');setTimeout(()=>location.href='room.html',8000);" style="padding:0;border:0;background:none;cursor:pointer;">
 <img src="hobby-door.png.png" alt="直杜の趣味部屋" style="width:100%;display:block;">
 </button>
 <button class="door" onclick="alert('準備中です')">
