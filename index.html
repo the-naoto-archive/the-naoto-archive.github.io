@@ -62,7 +62,7 @@ small {
 <p>桜声志直杜</p>
 <p>軌跡と記憶を、ここに。</p>
   <img src="naoto-statue.png.png" style="display:block;width:150px;margin:20px auto;">
-<button onclick="location.href='museum.html'">ENTER</button>
+<button onclick="location.href='intro.html'">ENTER</button>
 <small>UNOFFICIAL FAN MUSEUM</small>
 </main>
 <script>
@@ -70,7 +70,7 @@ const welcomeVoice = new Audio('おかえり.MOV');
 
 document.querySelector('main button').onclick = function() {
   this.disabled = true;
-  const enter = () => location.href = 'museum.html';
+  const enter = () => location.href = 'intro.html';
   welcomeVoice.onended = enter;
   welcomeVoice.play().catch(enter);
   setTimeout(enter, 8000);
